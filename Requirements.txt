@@ -1,0 +1,46 @@
+langgraph==1.2.2            #It lets you build the workflow as a graph: each agent (e.g. flight agent, hotel agent, planner) 
+                            #is a node, the edges decide who works next, and a shared state carries the trip details between them.
+
+langchain==1.3.2            #provides the building blocks LangGraph uses: talking to AI models, prompts, tools, and message handling.
+
+langchain-groq==1.1.3       #connects LangChain to Groq, a company that runs open AI models (e.g. Llama) very fast.
+                            # This is the "brain" your agents use to think and write. It needs a GROQ_API_KEY.   
+
+langchain-community==0.4.2  # is a large collection of extra integrations made by the community (document loaders, extra tools and so on)
+                            #its version is below 1.0 so there are chances that there would be changes very often 
+
+langchain-tavily==0.2.18    #is the official Python client for Tavily, a search engine built for AI agents. 
+                            #It returns clean search results that a model can read easily.
+
+psycopg[binary]==3.3.4      #lets Python talk to a PostgreSQL database. 
+                            # The [binary] part installs a ready-made compiled version, so you don't need extra build tools on Windows
+
+psycopg_pool==3.3.1         #keeps a pool of open database connections that are reused. Opening a new connection for every request is slow; 
+                            # a pool makes the app faster and more stable when several users use it at once.
+
+python-dotenv==1.2.2        #loads your secrets (API keys, database URL) from a .env file into the program. 
+                            # That way they never appear in your code or on GitHub. Make sure .env is listed in your .gitignore.
+
+tavily-python==0.7.24       #is the official Python client for Tavily, a search engine built for AI agents.
+                            # It returns clean search results that a model can read easily
+
+requests==2.34.2            #is the standard library for calling other web APIs directly, 
+                            #e.g. a weather, flight or currency-exchange API that has no LangChain tool.
+
+langgraph-checkpoint-postgres==3.1.0    # saves your LangGraph state into Postgres after each step (a "checkpoint"). That gives your app memory: 
+                                        #a user can continue planning their trip later, and a conversation isn't lost if the server restarts.
+
+airportsdata==20260315      #is a ready-made list of airports worldwide (IATA codes like MUC, city, country, coordinates). It lets the app turn "Munich" into MUC for flight searches. 
+                            #Its version is a date: 15 March 2026, the date of that data snapshot. 
+
+pycountry==26.2.16          #contains official country, currency and language data (ISO standards),
+                            # e.g. "Germany" → DE, currency EUR. Its version is also date-based: 2026, February, 16
+
+fastapi==0.136.3            #is the web framework for your backend. It creates the API endpoints (URLs like /plan-trip) that the front end or users call. 
+                            #It's still below 1.0, though it's widely used in production.
+
+uvicorn==0.48.0             #is the web server that actually runs your FastAPI app and handles incoming requests 
+                            #(the "waiter" from our earlier chat).You start it with something like uvicorn main:app --reload.
+
+jinja2==3.1.6               #is a template engine. It fills HTML pages with data (e.g. putting the generated itinerary into a web page),
+                            # so FastAPI can return a proper web page and not just raw data.
